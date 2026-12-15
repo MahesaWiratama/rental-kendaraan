@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #f8f9f8;
+    color: #18181b;
+  }
+
+  body {
+    font-family: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
+    background-color: #f8f9f8;
+    color: #18181b;
+    -webkit-font-smoothing: antialiased;
+  }
+}

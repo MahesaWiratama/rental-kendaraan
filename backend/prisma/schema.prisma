@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Vehicle {
+  id           Int       @id @default(autoincrement())
+  nama         String
+  jenis        String    // "mobil" | "motor"
+  transmisi    String    // "Manual" | "Otomatis"
+  kapasitas    Int
+  hargaPerHari Int
+  deskripsi    String
+  foto         String
+  tersedia     Boolean   @default(true)
+  bookings     Booking[]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Booking {
+  id             Int      @id @default(autoincrement())
+  vehicleId      Int
+  vehicle        Vehicle  @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
+  namaPemesan    String
+  noWa           String
+  tanggalAmbil   DateTime
+  tanggalKembali DateTime
+  totalHarga     Int
+  status         String   @default("menunggu") // "menunggu" | "dikonfirmasi" | "selesai" | "batal"
+  createdAt      DateTime @default(now())
+}
+
+model Admin {
+  id           Int    @id @default(autoincrement())
+  username     String @unique
+  passwordHash String
+}
